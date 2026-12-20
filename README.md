@@ -1,0 +1,57 @@
+# HideApp – BẢN ĐẦY ĐỦ (cần tài khoản Apple Developer 99$/năm)
+Ẩn, khoá, hẹn giờ ẩn app khác + nguỵ trang 6 kiểu + kho ảnh và ghi chú bí mật
+
+Bản này dùng quyền **Family Controls** của Apple nên **bắt buộc** tài khoản Apple Developer trả phí. Apple ID miễn phí sẽ báo lỗi ký app, khi đó dùng bản HideApp-MienPhi.
+
+## Cách dùng
+- Lần đầu mở: tạo mật khẩu 4–8 chữ số.
+- Chọn 1 trong 6 kiểu nguỵ trang (trong Kho bí mật → Cài đặt). Icon tự đổi theo:
+
+| Kiểu | Cách mở kho bí mật |
+|---|---|
+| Máy tính | Gõ mật khẩu rồi bấm **=** (nhấn giữ **=** để dùng Face ID) |
+| Ghi chú | Gõ mật khẩu vào ô **Tìm kiếm** rồi bấm Tìm |
+| Thời tiết | Chạm nhanh **3 lần** vào số nhiệt độ lớn → nhập mật khẩu |
+| Đồng hồ | Chạm nhanh **3 lần** vào giờ lớn trên cùng → nhập mật khẩu |
+| Lịch | Chạm nhanh **3 lần** vào tên tháng → nhập mật khẩu |
+| La bàn | Chạm nhanh **3 lần** vào số độ → nhập mật khẩu |
+
+- Kho bí mật có 4 tab:
+  - **Ẩn app**: lần đầu bấm "Cấp quyền Screen Time". Sau đó:
+    - **Ẩn ứng dụng**: chọn app (Zalo, Facebook...) → bật "Đang ẩn" → app biến khỏi màn hình chính.
+    - **Hẹn giờ ẩn**: ẩn ngay trong 15 phút → 1 ngày rồi tự hiện lại, hoặc lịch ẩn hằng ngày (ví dụ 22:00 → 07:00).
+    - **Khoá ứng dụng**: chọn app → bật "Đang khoá" → mở app đó gặp màn hình chặn.
+  - **Ảnh**, **Ghi chú**, **Cài đặt** (giống bản miễn phí).
+- Ra màn hình chính là kho tự khoá lại. Màn hình đa nhiệm chỉ hiện màu đen.
+- Tên dưới icon luôn là "Máy tính" vì iOS không cho đổi tên app khi đang chạy. Muốn đổi tên khác thì sửa `CFBundleDisplayName` trong `project.yml` rồi chạy lại `xcodegen`.
+
+
+### Mật khẩu giả
+- Vào Kho bí mật → Cài đặt → **Mật khẩu giả**, đặt một mật khẩu khác mật khẩu thật.
+- Bị ép mở app thì nhập mật khẩu giả: app mở ra một **kho giả riêng** trông y như thật, nhưng không thấy ảnh/ghi chú thật, không có tab Ẩn app và các app đang ẩn vẫn ẩn.
+- Nên cất vài ảnh, ghi chú bình thường vào kho giả cho tự nhiên.
+- Face ID luôn mở kho thật.
+
+### Ẩn/khoá theo vị trí (Nhà, Cơ quan...)
+- Tab **Ẩn app** → mục **Theo vị trí**. Cho phép vị trí, chọn **"Luôn luôn"** để chạy cả khi app tắt.
+- Đứng tại nơi muốn lưu (ví dụ ở nhà), đặt tên, chọn bán kính, bấm **Lưu vị trí hiện tại**.
+- Bấm vào địa điểm để chọn: **Khoá** hay **Ẩn**, **khi ở trong** hay **khi ra khỏi** khu vực, và chọn app.
+- Ví dụ: khoá Zalo khi ra khỏi nhà, ẩn Facebook khi ở cơ quan.
+- Có thể chậm vài phút sau khi bạn vào/ra khu vực (iOS quyết định thời điểm). Bán kính tối thiểu 100 m.
+
+## Lưu ý quan trọng
+- Thêm ảnh vào kho **không xoá** ảnh gốc trong app Ảnh. Muốn giấu thì bạn tự xoá ảnh gốc (và xoá trong "Đã xoá gần đây").
+- Ảnh và ghi chú chỉ nằm trên iPhone, không lên iCloud. **Xoá app là mất hết.**
+- Xoá app này thì mọi app đã ẩn/khoá tự hiện lại bình thường.
+- Với tài khoản trả phí, app chạy được **1 năm** mới phải cài lại.
+- Quên mật khẩu: chỉ còn cách xoá app và cài lại (mất dữ liệu kho).
+
+## Cài đặt
+1. Mua và kích hoạt Apple Developer Program: https://developer.apple.com/programs/ (đợi Apple duyệt, thường 1–2 ngày).
+2. Trong Xcode: Settings → Accounts → đăng nhập Apple ID đó (team sẽ hiện chữ không có "Personal Team").
+3. Cài XcodeGen nếu chưa có: `brew install xcodegen`
+4. Giải nén, `cd` vào thư mục `HideApp-DayDu`, chạy `xcodegen`.
+5. Mở `HideApp.xcodeproj`. Với **cả 2 target** **Calculator** và **ScheduleMonitor** → Signing & Capabilities → Team: chọn team trả phí. Kiểm tra có **Family Controls** và **App Groups** (`group.com.hoang.calculator.pro`).
+6. Cắm iPhone, bấm ▶︎ Run.
+
+Bản này có bundle ID riêng (`com.hoang.calculator.pro`) nên cài song song được với bản miễn phí. Nếu Xcode báo trùng tên, đổi `com.hoang` thành tên khác ở `project.yml` và `Shared/Shared.swift`, rồi chạy lại `xcodegen`.

@@ -1,0 +1,58 @@
+name: HideApp
+options:
+  bundleIdPrefix: com.hoang
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Calculator:
+    type: application
+    platform: iOS
+    sources: [Calculator, Shared]
+    dependencies:
+      - target: ScheduleMonitor
+    entitlements:
+      path: Calculator/Calculator.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.hoang.calculator.pro]
+    info:
+      path: Calculator/Info.plist
+      properties:
+        CFBundleDisplayName: "Máy tính"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSFaceIDUsageDescription: "Dùng Face ID để mở khoá."
+        NSPhotoLibraryUsageDescription: "Chọn ảnh để cất vào kho."
+        NSLocationWhenInUseUsageDescription: "Dùng vị trí để tự ẩn hoặc khoá app khi bạn ở nhà, ở cơ quan."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Cho phép \"Luôn luôn\" để app tự ẩn hoặc khoá app khác khi bạn đến hoặc rời một địa điểm, kể cả khi app đang tắt."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hoang.calculator.pro
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APP_ICON_NAMES: "AppIcon-Notes AppIcon-Weather AppIcon-Calendar AppIcon-Clock AppIcon-Compass"
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+  ScheduleMonitor:
+    type: app-extension
+    platform: iOS
+    sources: [ScheduleMonitor, Shared]
+    entitlements:
+      path: ScheduleMonitor/ScheduleMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.hoang.calculator.pro]
+    info:
+      path: ScheduleMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: ScheduleMonitor
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ScheduleMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hoang.calculator.pro.monitor
+        TARGETED_DEVICE_FAMILY: "1"

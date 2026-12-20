@@ -1,0 +1,18 @@
+# Xcode project do xcodegen tạo ra từ project.yml
+*.xcodeproj/
+*.xcworkspace/
+
+# Các tệp Info.plist và entitlements cũng do xcodegen sinh ra
+Calculator/Info.plist
+Calculator/Calculator.entitlements
+ScheduleMonitor/Info.plist
+ScheduleMonitor/ScheduleMonitor.entitlements
+
+# Build và dữ liệu cá nhân của Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store
