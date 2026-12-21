@@ -8,6 +8,8 @@ struct HideAppsView: View {
     @State private var pickHide = false
     @State private var pickLock = false
     @State private var timerMinutes = 60
+    @State private var confirmUnhide = false
+    @State private var unhideDone = false
     private let timerChoices = [15, 30, 60, 120, 240, 480, 1440]
 
     var body: some View {
@@ -20,10 +22,23 @@ struct HideAppsView: View {
                 }
 
                 Section(header: Text("Ẩn ứng dụng"),
-                        footer: Text("App đã chọn biến khỏi màn hình chính và Thư viện ứng dụng. Tắt công tắc để hiện lại.")) {
+                        footer: Text("App đã chọn biến khỏi màn hình chính và Thư viện ứng dụng. Tắt công tắc để hiện lại.\n\nLưu ý: khi hiện lại, iOS thường KHÔNG đưa app về chỗ cũ mà chỉ để trong Thư viện ứng dụng (vuốt sang trái hết cỡ ở màn hình chính, hoặc vuốt xuống để tìm tên app). Nhấn giữ app trong đó rồi kéo ra màn hình chính.")) {
                     Button("Chọn app cần ẩn (\(lock.hideSelection.applicationTokens.count))") { pickHide = true }
+                        .disabled(!lock.authorized)
                     Toggle("Đang ẩn", isOn: $lock.hidingOn)
-                }.disabled(!lock.authorized)
+                        .disabled(!lock.authorized && !lock.hidingOn)   // luôn tắt được, kể cả khi quyền chưa kịp tải
+                }
+
+                Section(footer: Text("Gỡ ẩn ở mọi nơi cùng lúc: công tắc ở trên, hẹn giờ, lịch hằng ngày và các quy tắc \"Ẩn\" theo vị trí. App đang khoá vẫn giữ nguyên khoá.")) {
+                    Button(role: .destructive) { confirmUnhide = true } label: {
+                        Label(unhideDone ? "Đã hiện lại tất cả app ✓" : "Hiện lại tất cả app ngay", systemImage: "eye")
+                    }
+                    .confirmationDialog("Hiện lại tất cả app đang ẩn?", isPresented: $confirmUnhide, titleVisibility: .visible) {
+                        Button("Hiện lại tất cả") { lock.unhideAll(); unhideDone = true }
+                    } message: {
+                        Text("App sẽ nằm trong Thư viện ứng dụng, bạn kéo ra màn hình chính nếu muốn.")
+                    }
+                }
 
                 Section(header: Text("Hẹn giờ ẩn"),
                         footer: Text("Dùng danh sách app ở mục \"Ẩn ứng dụng\". iOS tự ẩn/hiện đúng giờ kể cả khi app này đang đóng. Tối thiểu 15 phút.")) {
@@ -61,6 +76,7 @@ struct HideAppsView: View {
             }
             .navigationTitle("Ẩn app")
             .toolbar { Button("Khoá lại", action: onClose) }
+            .onAppear { lock.refreshAuthorization(); unhideDone = false }
             .familyActivityPicker(isPresented: $pickHide, selection: $lock.hideSelection)
             .familyActivityPicker(isPresented: $pickLock, selection: $lock.lockSelection)
         }

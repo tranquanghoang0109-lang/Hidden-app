@@ -80,6 +80,13 @@ final class LocationRules: NSObject, ObservableObject, CLLocationManagerDelegate
         syncRegions(); apply()
     }
 
+    /// Tắt mọi quy tắc "Ẩn" theo vị trí (dùng cho nút "Hiện lại tất cả app")
+    func disableHideRules() {
+        for i in places.indices where places[i].action == .hide { places[i].enabled = false }
+        store.application.blockedApplications = nil
+        syncRegions(); apply()
+    }
+
     // MARK: - Áp dụng quy tắc
     func apply() {
         var hide = Set<ApplicationToken>()

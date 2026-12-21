@@ -22,6 +22,7 @@ Bản này dùng quyền **Family Controls** của Apple nên **bắt buộc** t
     - **Hẹn giờ ẩn**: ẩn ngay trong 15 phút → 1 ngày rồi tự hiện lại, hoặc lịch ẩn hằng ngày (ví dụ 22:00 → 07:00).
     - **Khoá ứng dụng**: chọn app → bật "Đang khoá" → mở app đó gặp màn hình chặn.
   - **Ảnh**, **Ghi chú**, **Cài đặt** (giống bản miễn phí).
+- **Không hiện lại được app?** Vào tab Ẩn app, bấm **Hiện lại tất cả app ngay**. Nút này gỡ ẩn ở mọi nơi cùng lúc: công tắc "Đang ẩn", hẹn giờ, lịch hằng ngày và quy tắc theo vị trí. App hiện lại thường **chỉ nằm trong Thư viện ứng dụng**, vì iOS không trả app về chỗ cũ (lỗi của Apple). Bạn vuốt sang trái hết cỡ ở màn hình chính, tìm app rồi kéo ra lại.
 - Ra màn hình chính là kho tự khoá lại. Màn hình đa nhiệm chỉ hiện màu đen.
 
 ### Máy tính giống iPhone thật

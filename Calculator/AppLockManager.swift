@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import FamilyControls
 import ManagedSettings
 import DeviceActivity
@@ -34,6 +35,29 @@ final class AppLockManager: ObservableObject {
         if let t = d.object(forKey: "timerEnd") as? Date, t > Date() { timerEnd = t }
         loading = false
         apply()
+        // Lúc app vừa mở, iOS có thể chưa kịp báo quyền Screen Time (tạm báo "chưa cấp").
+        // Theo dõi liên tục để các công tắc không bị khoá mờ nhầm.
+        AuthorizationCenter.shared.$authorizationStatus
+            .map { $0 == .approved }
+            .receive(on: DispatchQueue.main)
+            .assign(to: &$authorized)
+    }
+
+    /// Đọc lại quyền Screen Time (gọi mỗi khi mở tab Ẩn app)
+    func refreshAuthorization() {
+        authorized = AuthorizationCenter.shared.authorizationStatus == .approved
+    }
+
+    /// Hiện lại TẤT CẢ app đang bị ẩn: tắt ẩn thủ công, huỷ hẹn giờ, tắt lịch hằng ngày,
+    /// tắt các quy tắc "Ẩn" theo vị trí, và xoá danh sách ẩn ở mọi kho cài đặt.
+    /// (Các app đang KHOÁ vẫn giữ nguyên.)
+    func unhideAll() {
+        hidingOn = false
+        stopTimer()
+        if dailyOn { dailyOn = false; saveDaily() }
+        LocationRules.shared.disableHideRules()
+        store.application.blockedApplications = nil
+        Shared.scheduleStore.application.blockedApplications = nil
     }
 
     func requestAuthorization() async {
@@ -59,7 +83,13 @@ final class AppLockManager: ObservableObject {
         }
         let inDaily = dailyOn && isInsideDaily()
         d.set(inDaily, forKey: "dailyActiveNow")
-        if timerEnd != nil || inDaily { Shared.setScheduledHide(true) }
+        // Hẹn giờ đã hết mà iOS chưa kịp gỡ (phần mở rộng không chạy) thì tự gỡ ở đây,
+        // để app không bị ẩn mãi mà không có nút nào tắt được.
+        if let t = timerEnd, t <= Date() {
+            timerEnd = nil
+            d.removeObject(forKey: "timerEnd")
+        }
+        Shared.setScheduledHide(timerEnd != nil || inDaily)
     }
 
     // MARK: - Hẹn giờ
