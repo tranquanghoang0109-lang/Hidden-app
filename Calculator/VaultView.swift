@@ -173,32 +173,11 @@ struct SettingsVaultView: View {
     @State private var newCode = ""
     @State private var saved = false
     @AppStorage("faceIDEnabled") private var faceID = false
-    @AppStorage("disguise") private var disguise = Disguise.calculator.rawValue
-    @AppStorage("iconName") private var icon = Disguise.calculator.rawValue
-    @AppStorage("weatherCity") private var city = "Hà Nội"
-
-    private var current: Disguise { Disguise(rawValue: disguise) ?? .calculator }
 
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("Màn hình nguỵ trang"), footer: Text("Cách mở kho: " + current.howToOpen)) {
-                    Picker("Kiểu", selection: $disguise) {
-                        ForEach(Disguise.allCases) { Text($0.name).tag($0.rawValue) }
-                    }
-                    .onChange(of: disguise) { d in icon = d }   // đổi icon theo màn hình
-                    if current == .weather { TextField("Tên thành phố", text: $city) }
-                }
-                Section(header: Text("Icon trên màn hình chính"),
-                        footer: Text("Tên dưới icon luôn là \"Máy tính\" (iOS không cho đổi tên khi đang chạy).")) {
-                    Picker("Icon", selection: $icon) {
-                        ForEach(Disguise.allCases) { Text($0.name).tag($0.rawValue) }
-                    }
-                    .onChange(of: icon) { i in
-                        let name = Disguise(rawValue: i)?.iconName
-                        if UIApplication.shared.alternateIconName != name { UIApplication.shared.setAlternateIconName(name) }
-                    }
-                }
+                DisguiseSection()
                 if mode == .real {
                     Section(header: Text("Bảo mật")) {
                         Toggle("Cho phép mở bằng Face ID", isOn: $faceID)

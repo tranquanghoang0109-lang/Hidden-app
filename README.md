@@ -5,7 +5,7 @@ Bản này dùng quyền **Family Controls** của Apple nên **bắt buộc** t
 
 ## Cách dùng
 - Lần đầu mở: tạo mật khẩu 4–8 chữ số.
-- Chọn 1 trong 6 kiểu nguỵ trang (trong Kho bí mật → Cài đặt). Icon tự đổi theo:
+- Chọn 1 trong 6 kiểu nguỵ trang trong Kho bí mật → Cài đặt → **Nguỵ trang** (bấm vào hình icon). Màn hình nguỵ trang và icon trên màn hình chính đổi cùng lúc:
 
 | Kiểu | Cách mở kho bí mật |
 |---|---|
@@ -23,7 +23,30 @@ Bản này dùng quyền **Family Controls** của Apple nên **bắt buộc** t
     - **Khoá ứng dụng**: chọn app → bật "Đang khoá" → mở app đó gặp màn hình chặn.
   - **Ảnh**, **Ghi chú**, **Cài đặt** (giống bản miễn phí).
 - Ra màn hình chính là kho tự khoá lại. Màn hình đa nhiệm chỉ hiện màu đen.
-- Tên dưới icon luôn là "Máy tính" vì iOS không cho đổi tên app khi đang chạy. Muốn đổi tên khác thì sửa `CFBundleDisplayName` trong `project.yml` rồi chạy lại `xcodegen`.
+
+### Máy tính giống iPhone thật
+Bố cục phím giống app Máy tính của iOS 26:
+
+```
+ ⌫   AC   %   ÷
+ 7   8    9   ×
+ 4   5    6   −
+ 1   2    3   +
+ ±   0    ,   =
+```
+
+- Gõ đến đâu hiện cả phép tính đến đó (vd `12+5×3`); nhân chia làm trước cộng trừ (= 27). Bấm **=** thì phép tính thu nhỏ lên trên, kết quả hiện to.
+- **⌫** xoá từng chữ số (vuốt ngang trên dãy số cũng xoá được, nhấn giữ ⌫ là xoá hết). **C** xoá số đang gõ, **AC** xoá hết.
+- `50+10%` = 55 như iPhone. Số có dấu chấm ngăn hàng nghìn, dấu phẩy thập phân theo vùng của máy.
+- Nút **danh sách** góc trên trái mở lịch sử phép tính; nút **máy tính** góc trên phải mở menu chế độ như app thật.
+
+### Tên dưới icon
+iOS chỉ cho app tự đổi **icon**, không cho đổi **tên** của chính nó (không app nào làm được). Vì vậy khi chọn kiểu khác "Máy tính", Cài đặt có nút **Hiện tên "…" trên màn hình chính** hướng dẫn cách làm trong khoảng 1 phút:
+1. Lưu icon của kiểu đó (app tạo sẵn ảnh).
+2. Trong app **Phím tắt**: tạo lối tắt "Mở ứng dụng" → chọn app này → **Thêm vào Màn hình chính**, đặt tên (vd "Ghi chú") và chọn ảnh icon vừa lưu.
+3. Nhấn giữ icon gốc → Xoá ứng dụng → **Xoá khỏi Màn hình chính** (KHÔNG chọn "Xoá ứng dụng", sẽ mất dữ liệu). App vẫn nằm trong Thư viện ứng dụng.
+
+Tên gốc "Máy tính" vẫn hiện trong Thư viện ứng dụng, Cài đặt iPhone và màn hình đa nhiệm. Muốn đổi hẳn tên gốc thì sửa `CFBundleDisplayName` trong `project.yml` rồi chạy lại `xcodegen` và cài lại.
 
 
 ### Mật khẩu giả

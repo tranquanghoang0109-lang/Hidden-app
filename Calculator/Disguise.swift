@@ -29,6 +29,26 @@ enum Disguise: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Ảnh icon dùng để xem trước trong Cài đặt và lưu ra làm icon lối tắt
+    var previewImage: String {
+        switch self {
+        case .calculator: return "Icon-Calculator"
+        case .notes:      return "Icon-Notes"
+        case .weather:    return "Icon-Weather"
+        case .clock:      return "Icon-Clock"
+        case .calendar:   return "Icon-Calendar"
+        case .compass:    return "Icon-Compass"
+        }
+    }
+
+    /// Đổi icon trên màn hình chính cho khớp kiểu nguỵ trang này.
+    /// iOS sẽ hiện một thông báo nhỏ "Bạn đã thay đổi biểu tượng…" — đây là việc bắt buộc của iOS.
+    func applyIcon() {
+        guard UIApplication.shared.supportsAlternateIcons,
+              UIApplication.shared.alternateIconName != iconName else { return }
+        UIApplication.shared.setAlternateIconName(iconName)
+    }
+
     /// Cách mở kho bí mật
     var howToOpen: String {
         switch self {
