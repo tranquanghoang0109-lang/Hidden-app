@@ -1,21 +1,23 @@
+import Foundation
 import DeviceActivity
 
 /// iOS gọi phần này đúng giờ, kể cả khi app không mở.
+/// Mỗi lần được gọi đều tính lại từ dữ liệu đã lưu chứ không bật/tắt thẳng, vì:
+/// - hẹn giờ và lịch hằng ngày có thể chồng lên nhau;
+/// - `stopMonitoring` trong app cũng làm iOS gọi `intervalDidEnd`, dù chưa hết giờ.
 class ScheduleMonitor: DeviceActivityMonitor {
     override func intervalDidStart(for activity: DeviceActivityName) {
         super.intervalDidStart(for: activity)
-        Shared.setScheduledHide(true)
+        update()
     }
 
     override func intervalDidEnd(for activity: DeviceActivityName) {
         super.intervalDidEnd(for: activity)
-        if activity == .timer {
-            DeviceActivityCenter().stopMonitoring([.timer])
-            Shared.defaults.removeObject(forKey: "timerEnd")
-        }
-        // Còn trong lịch hằng ngày thì giữ ẩn
-        if !(activity == .timer && Shared.defaults.bool(forKey: "dailyActiveNow")) {
-            Shared.setScheduledHide(false)
-        }
+        update()
+    }
+
+    private func update() {
+        // Cộng 1 phút phòng khi iOS gọi sớm vài giây so với giờ đã hẹn
+        Shared.refreshScheduledHide(at: Date().addingTimeInterval(60))
     }
 }

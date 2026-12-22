@@ -12,6 +12,8 @@ struct HideApp: App {
     @State private var showSetup = !Passcode.isSet
     @AppStorage("disguise") private var disguise = Disguise.calculator.rawValue
 
+    init() { Disguise.syncWithAppName() }
+
     var body: some Scene {
         WindowGroup {
             ZStack {
@@ -30,6 +32,10 @@ struct HideApp: App {
             .sheet(isPresented: $showSetup) { SetupPasscodeView { showSetup = false } }
             .onChange(of: phase) { p in
                 if p == .background { unlocked = false }
+                if p == .active {
+                    lock.refreshSchedule()
+                    Disguise.applyPendingIcon()
+                }
             }
         }
     }

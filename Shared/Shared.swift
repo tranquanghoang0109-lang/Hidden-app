@@ -21,8 +21,24 @@ enum Shared {
         defaults.set(try? JSONEncoder().encode(s), forKey: key)
     }
 
-    /// Bật/tắt ẩn theo hẹn giờ (gọi từ app và từ phần mở rộng).
-    static func setScheduledHide(_ on: Bool) {
+    /// Hẹn giờ và lịch hằng ngày đang lưu
+    static var schedule: HideSchedule {
+        let d = defaults
+        var s = HideSchedule()
+        s.timerEnd = d.object(forKey: "timerEnd") as? Date
+        // "dailyScheduled" chỉ bật khi iOS đã nhận lịch, để không ẩn mà không có ai gỡ
+        s.dailyOn = d.bool(forKey: "dailyOn") && d.bool(forKey: "dailyScheduled")
+        if let m = d.object(forKey: "dailyStartMin") as? Int { s.dailyStart = m }
+        if let m = d.object(forKey: "dailyEndMin") as? Int { s.dailyEnd = m }
+        return s
+    }
+
+    /// Tính lại và bật/tắt ẩn theo thời gian (gọi từ app và từ phần mở rộng).
+    static func refreshScheduledHide(at date: Date = Date()) {
+        setScheduledHide(schedule.shouldHide(at: date))
+    }
+
+    private static func setScheduledHide(_ on: Bool) {
         let apps = selection("hideSel").applicationTokens
         scheduleStore.application.blockedApplications = on && !apps.isEmpty
             ? Set(apps.map { Application(token: $0) }) : nil

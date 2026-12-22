@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import FamilyControls
 
 /// Tab "Ẩn app": ẩn, khoá và hẹn giờ ẩn các app khác trên iPhone.
@@ -10,6 +11,7 @@ struct HideAppsView: View {
     @State private var timerMinutes = 60
     @State private var confirmUnhide = false
     @State private var unhideDone = false
+    private let tick = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
     private let timerChoices = [15, 30, 60, 120, 240, 480, 1440]
 
     var body: some View {
@@ -54,6 +56,7 @@ struct HideAppsView: View {
                             ForEach(timerChoices, id: \.self) { Text(label($0)).tag($0) }
                         }
                         Button("Bắt đầu ẩn ngay") { lock.startTimer(minutes: timerMinutes) }
+                            .disabled(lock.hideSelection.applicationTokens.isEmpty)
                     }
                     Toggle("Lịch ẩn hằng ngày", isOn: $lock.dailyOn)
                         .onChange(of: lock.dailyOn) { _ in lock.saveDaily() }
@@ -62,6 +65,10 @@ struct HideAppsView: View {
                             .onChange(of: lock.dailyStart) { _ in lock.saveDaily() }
                         DatePicker("Đến", selection: $lock.dailyEnd, displayedComponents: .hourAndMinute)
                             .onChange(of: lock.dailyEnd) { _ in lock.saveDaily() }
+                    }
+                    if lock.hideSelection.applicationTokens.isEmpty {
+                        Text("Chưa có app nào trong danh sách ẩn nên hẹn giờ và lịch chưa có tác dụng. Bấm \"Chọn app cần ẩn\" ở trên. Nếu trước đây bạn đã tick cả nhóm, hãy bỏ tick rồi tick lại.")
+                            .foregroundColor(.orange).font(.footnote)
                     }
                     if let err = lock.scheduleError { Text(err).foregroundColor(.red).font(.footnote) }
                 }.disabled(!lock.authorized)
@@ -76,7 +83,8 @@ struct HideAppsView: View {
             }
             .navigationTitle("Ẩn app")
             .toolbar { Button("Khoá lại", action: onClose) }
-            .onAppear { lock.refreshAuthorization(); unhideDone = false }
+            .onAppear { lock.refreshAuthorization(); lock.refreshSchedule(); unhideDone = false }
+            .onReceive(tick) { _ in lock.refreshSchedule() }
             .familyActivityPicker(isPresented: $pickHide, selection: $lock.hideSelection)
             .familyActivityPicker(isPresented: $pickLock, selection: $lock.lockSelection)
         }

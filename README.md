@@ -19,7 +19,7 @@ Bản này dùng quyền **Family Controls** của Apple nên **bắt buộc** t
 - Kho bí mật có 4 tab:
   - **Ẩn app**: lần đầu bấm "Cấp quyền Screen Time". Sau đó:
     - **Ẩn ứng dụng**: chọn app (Zalo, Facebook...) → bật "Đang ẩn" → app biến khỏi màn hình chính.
-    - **Hẹn giờ ẩn**: ẩn ngay trong 15 phút → 1 ngày rồi tự hiện lại, hoặc lịch ẩn hằng ngày (ví dụ 22:00 → 07:00).
+    - **Hẹn giờ ẩn**: ẩn ngay trong 15 phút → 1 ngày rồi tự hiện lại, hoặc lịch ẩn hằng ngày (ví dụ 22:00 → 07:00, dài ít nhất 15 phút). Phải chọn app ở mục "Ẩn ứng dụng" trước.
     - **Khoá ứng dụng**: chọn app → bật "Đang khoá" → mở app đó gặp màn hình chặn.
   - **Ảnh**, **Ghi chú**, **Cài đặt** (giống bản miễn phí).
 - **Không hiện lại được app?** Vào tab Ẩn app, bấm **Hiện lại tất cả app ngay**. Nút này gỡ ẩn ở mọi nơi cùng lúc: công tắc "Đang ẩn", hẹn giờ, lịch hằng ngày và quy tắc theo vị trí. App hiện lại thường **chỉ nằm trong Thư viện ứng dụng**, vì iOS không trả app về chỗ cũ (lỗi của Apple). Bạn vuốt sang trái hết cỡ ở màn hình chính, tìm app rồi kéo ra lại.
@@ -47,7 +47,14 @@ iOS chỉ cho app tự đổi **icon**, không cho đổi **tên** của chính 
 2. Trong app **Phím tắt**: tạo lối tắt "Mở ứng dụng" → chọn app này → **Thêm vào Màn hình chính**, đặt tên (vd "Ghi chú") và chọn ảnh icon vừa lưu.
 3. Nhấn giữ icon gốc → Xoá ứng dụng → **Xoá khỏi Màn hình chính** (KHÔNG chọn "Xoá ứng dụng", sẽ mất dữ liệu). App vẫn nằm trong Thư viện ứng dụng.
 
-Tên gốc "Máy tính" vẫn hiện trong Thư viện ứng dụng, Cài đặt iPhone và màn hình đa nhiệm. Muốn đổi hẳn tên gốc thì sửa `CFBundleDisplayName` trong `project.yml` rồi chạy lại `xcodegen` và cài lại.
+Tên gốc "Máy tính" vẫn hiện trong Thư viện ứng dụng, Cài đặt iPhone và màn hình đa nhiệm.
+
+**Đổi hẳn tên gốc (cần máy Mac có Xcode):**
+1. Chạy lại `xcodegen`, mở `HideApp.xcodeproj`.
+2. Trên thanh công cụ, chọn scheme theo tên muốn có: **May tinh, Ghi chu, Thoi tiet, Dong ho, Lich, La ban**.
+3. Cắm iPhone, bấm ▶︎ Run. App được cài đè với tên mới (vd "La bàn"), dữ liệu trong kho còn nguyên. Mở lên là màn hình nguỵ trang và icon tự chuyển theo tên.
+
+KHÔNG xoá app cũ trước khi cài, vì xoá là mất dữ liệu.
 
 
 ### Mật khẩu giả

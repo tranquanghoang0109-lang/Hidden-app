@@ -17,6 +17,18 @@ enum Disguise: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Tên scheme trong Xcode (xem project.yml) để cài app với đúng tên này
+    var schemeName: String {
+        switch self {
+        case .calculator: return "May tinh"
+        case .notes:      return "Ghi chu"
+        case .weather:    return "Thoi tiet"
+        case .clock:      return "Dong ho"
+        case .calendar:   return "Lich"
+        case .compass:    return "La ban"
+        }
+    }
+
     /// Tên bộ icon thay thế (nil = icon chính Máy tính)
     var iconName: String? {
         switch self {
@@ -47,6 +59,32 @@ enum Disguise: String, CaseIterable, Identifiable {
         guard UIApplication.shared.supportsAlternateIcons,
               UIApplication.shared.alternateIconName != iconName else { return }
         UIApplication.shared.setAlternateIconName(iconName)
+    }
+
+    /// Tên đang hiện dưới icon gốc. iOS cố định tên này lúc cài app, app không tự sửa được.
+    static var installedName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? Disguise.calculator.name
+    }
+
+    private static var iconPending = false
+
+    /// Cài lại app bằng scheme khác (vd "La ban") thì tên đã đổi thành "La bàn":
+    /// tự chuyển màn hình nguỵ trang và icon theo tên mới. Không đổi tên thì giữ nguyên lựa chọn cũ.
+    static func syncWithAppName() {
+        let d = UserDefaults.standard
+        let last = d.string(forKey: "lastInstalledName") ?? Disguise.calculator.name
+        let now = installedName
+        d.set(now, forKey: "lastInstalledName")
+        guard now != last, let match = allCases.first(where: { $0.name == now }) else { return }
+        d.set(match.rawValue, forKey: "disguise")
+        iconPending = true
+    }
+
+    /// Chỉ đổi được icon khi app đã hiện trên màn hình
+    static func applyPendingIcon() {
+        guard iconPending else { return }
+        iconPending = false
+        (Disguise(rawValue: UserDefaults.standard.string(forKey: "disguise") ?? "") ?? .calculator).applyIcon()
     }
 
     /// Cách mở kho bí mật

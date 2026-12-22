@@ -25,8 +25,8 @@ struct DisguiseSection: View {
         }
 
         Section(header: Text("Tên dưới icon"), footer: Text(nameFooter)) {
-            if current == .calculator {
-                Label("Đang dùng tên gốc “Máy tính”", systemImage: "checkmark.circle")
+            if current.name == Disguise.installedName {
+                Label("Tên đã khớp: “\(current.name)”", systemImage: "checkmark.circle")
                     .foregroundColor(.secondary)
             } else {
                 Button { showNameGuide = true } label: {
@@ -38,10 +38,10 @@ struct DisguiseSection: View {
     }
 
     private var nameFooter: String {
-        if current == .calculator {
+        if current.name == Disguise.installedName {
             return "Nếu trước đó bạn đã tạo lối tắt mang tên khác, hãy xoá lối tắt đó và kéo icon gốc từ Thư viện ứng dụng ra lại màn hình chính."
         }
-        return "iOS không cho bất kỳ app nào tự đổi tên của chính nó, chỉ cho đổi icon. Để màn hình chính hiện chữ “\(current.name)”, app hướng dẫn bạn tạo một lối tắt mang tên và icon này (làm một lần, mất khoảng 1 phút)."
+        return "Tên hiện tại là “\(Disguise.installedName)”. iOS chỉ cho app tự đổi icon, không cho tự đổi tên. Có 2 cách để hiện chữ “\(current.name)”: tạo lối tắt theo hướng dẫn ở trên (khoảng 1 phút), hoặc cài lại từ Xcode bằng scheme “\(current.schemeName)” để đổi hẳn tên gốc mà vẫn giữ dữ liệu."
     }
 
     private func tile(_ d: Disguise) -> some View {
@@ -111,7 +111,7 @@ struct HomeNameGuideView: View {
                         Label("Mở app Phím tắt", systemImage: "arrow.up.forward.app")
                     }
                     step("Bấm “Thêm tác vụ”, gõ tìm “Mở ứng dụng” rồi chọn nó.")
-                    step("Chạm chữ “Ứng dụng” màu xanh, chọn app này (tên “Máy tính”, icon \(disguise.name)).")
+                    step("Chạm chữ “Ứng dụng” màu xanh, chọn app này (tên “\(Disguise.installedName)”, icon \(disguise.name)).")
                     step("Bấm tên lối tắt ở trên cùng (hoặc nút Chia sẻ) → “Thêm vào Màn hình chính”.")
                     step("Chạm vào icon nhỏ → “Chọn ảnh” hoặc “Chọn tệp” → chọn icon vừa lưu.")
                     step("Sửa tên thành “\(disguise.name)” rồi bấm “Thêm”.")
