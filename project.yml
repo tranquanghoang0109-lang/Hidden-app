@@ -3,14 +3,10 @@ options:
   bundleIdPrefix: com.hoang
   deploymentTarget:
     iOS: "16.0"
-configs:
-  Debug: debug
-  Release: release
-  GhiChu: debug
-  ThoiTiet: debug
-  DongHo: debug
-  Lich: debug
-  LaBan: debug
+# Tên app và icon gốc nằm trong Config/App.xcconfig (đổi bằng DoiTen.command)
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -31,6 +27,7 @@ targets:
       path: Calculator/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        HideAppPrimaryIcon: $(APP_ICON_SET)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSFaceIDUsageDescription: "Dùng Face ID để mở khoá."
@@ -40,22 +37,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hoang.calculator.pro
-        APP_DISPLAY_NAME: "Máy tính"
         TARGETED_DEVICE_FAMILY: "1"
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ASSETCATALOG_COMPILER_ALTERNATE_APP_ICON_NAMES: "AppIcon-Notes AppIcon-Weather AppIcon-Calendar AppIcon-Clock AppIcon-Compass"
+        ASSETCATALOG_COMPILER_APPICON_NAME: $(APP_ICON_SET)
+        ASSETCATALOG_COMPILER_ALTERNATE_APP_ICON_NAMES: $(APP_OTHER_ICONS)
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
-      configs:
-        GhiChu:
-          APP_DISPLAY_NAME: "Ghi chú"
-        ThoiTiet:
-          APP_DISPLAY_NAME: "Thời tiết"
-        DongHo:
-          APP_DISPLAY_NAME: "Đồng hồ"
-        Lich:
-          APP_DISPLAY_NAME: "Lịch"
-        LaBan:
-          APP_DISPLAY_NAME: "La bàn"
   ScheduleMonitor:
     type: app-extension
     platform: iOS
@@ -76,54 +61,3 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hoang.calculator.pro.monitor
         TARGETED_DEVICE_FAMILY: "1"
-# Mỗi kiểu nguỵ trang có một scheme: chọn scheme trong Xcode rồi bấm Run là app mang đúng tên đó.
-# Cùng bundle ID nên cài đè, dữ liệu trong kho còn nguyên.
-schemes:
-  May tinh:
-    build:
-      targets:
-        Calculator: all
-    run:
-      config: Debug
-    archive:
-      config: Release
-  Ghi chu:
-    build:
-      targets:
-        Calculator: all
-    run:
-      config: GhiChu
-    archive:
-      config: GhiChu
-  Thoi tiet:
-    build:
-      targets:
-        Calculator: all
-    run:
-      config: ThoiTiet
-    archive:
-      config: ThoiTiet
-  Dong ho:
-    build:
-      targets:
-        Calculator: all
-    run:
-      config: DongHo
-    archive:
-      config: DongHo
-  Lich:
-    build:
-      targets:
-        Calculator: all
-    run:
-      config: Lich
-    archive:
-      config: Lich
-  La ban:
-    build:
-      targets:
-        Calculator: all
-    run:
-      config: LaBan
-    archive:
-      config: LaBan

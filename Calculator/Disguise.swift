@@ -17,22 +17,10 @@ enum Disguise: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Tên scheme trong Xcode (xem project.yml) để cài app với đúng tên này
-    var schemeName: String {
+    /// Tên bộ icon trong Assets
+    private var iconAsset: String {
         switch self {
-        case .calculator: return "May tinh"
-        case .notes:      return "Ghi chu"
-        case .weather:    return "Thoi tiet"
-        case .clock:      return "Dong ho"
-        case .calendar:   return "Lich"
-        case .compass:    return "La ban"
-        }
-    }
-
-    /// Tên bộ icon thay thế (nil = icon chính Máy tính)
-    var iconName: String? {
-        switch self {
-        case .calculator: return nil
+        case .calculator: return "AppIcon"
         case .notes:      return "AppIcon-Notes"
         case .weather:    return "AppIcon-Weather"
         case .clock:      return "AppIcon-Clock"
@@ -40,6 +28,14 @@ enum Disguise: String, CaseIterable, Identifiable {
         case .compass:    return "AppIcon-Compass"
         }
     }
+
+    /// Icon gốc của bản đang cài (chọn bằng DoiTen.command)
+    private static var primaryIcon: String {
+        Bundle.main.object(forInfoDictionaryKey: "HideAppPrimaryIcon") as? String ?? "AppIcon"
+    }
+
+    /// Tên icon thay thế (nil = dùng icon gốc của bản đang cài)
+    var iconName: String? { iconAsset == Self.primaryIcon ? nil : iconAsset }
 
     /// Ảnh icon dùng để xem trước trong Cài đặt và lưu ra làm icon lối tắt
     var previewImage: String {
@@ -68,7 +64,7 @@ enum Disguise: String, CaseIterable, Identifiable {
 
     private static var iconPending = false
 
-    /// Cài lại app bằng scheme khác (vd "La ban") thì tên đã đổi thành "La bàn":
+    /// Cài lại app sau khi chạy DoiTen.command (vd chọn "La bàn") thì tên đã đổi:
     /// tự chuyển màn hình nguỵ trang và icon theo tên mới. Không đổi tên thì giữ nguyên lựa chọn cũ.
     static func syncWithAppName() {
         let d = UserDefaults.standard
@@ -93,7 +89,7 @@ enum Disguise: String, CaseIterable, Identifiable {
         case .calculator: return "Gõ mật khẩu rồi bấm \"=\". Nhấn giữ \"=\" để dùng Face ID."
         case .notes:      return "Gõ mật khẩu vào ô Tìm kiếm rồi bấm Tìm."
         case .weather:    return "Chạm nhanh 3 lần vào số nhiệt độ lớn, rồi nhập mật khẩu."
-        case .clock:      return "Chạm nhanh 3 lần vào giờ lớn ở trên cùng, rồi nhập mật khẩu."
+        case .clock:      return "Chạm nhanh 3 lần vào giờ lớn ở tab Giờ thế giới, rồi nhập mật khẩu."
         case .calendar:   return "Chạm nhanh 3 lần vào tên tháng, rồi nhập mật khẩu."
         case .compass:    return "Chạm nhanh 3 lần vào số độ, rồi nhập mật khẩu."
         }

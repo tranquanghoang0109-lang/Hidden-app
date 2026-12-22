@@ -10,9 +10,9 @@ Bản này dùng quyền **Family Controls** của Apple nên **bắt buộc** t
 | Kiểu | Cách mở kho bí mật |
 |---|---|
 | Máy tính | Gõ mật khẩu rồi bấm **=** (nhấn giữ **=** để dùng Face ID) |
-| Ghi chú | Gõ mật khẩu vào ô **Tìm kiếm** rồi bấm Tìm |
+| Ghi chú | Kéo danh sách xuống nếu chưa thấy ô **Tìm kiếm**, gõ mật khẩu vào đó rồi bấm Tìm |
 | Thời tiết | Chạm nhanh **3 lần** vào số nhiệt độ lớn → nhập mật khẩu |
-| Đồng hồ | Chạm nhanh **3 lần** vào giờ lớn trên cùng → nhập mật khẩu |
+| Đồng hồ | Ở tab Giờ thế giới, chạm nhanh **3 lần** vào giờ lớn trên cùng → nhập mật khẩu |
 | Lịch | Chạm nhanh **3 lần** vào tên tháng → nhập mật khẩu |
 | La bàn | Chạm nhanh **3 lần** vào số độ → nhập mật khẩu |
 
@@ -50,9 +50,11 @@ iOS chỉ cho app tự đổi **icon**, không cho đổi **tên** của chính 
 Tên gốc "Máy tính" vẫn hiện trong Thư viện ứng dụng, Cài đặt iPhone và màn hình đa nhiệm.
 
 **Đổi hẳn tên gốc (cần máy Mac có Xcode):**
-1. Chạy lại `xcodegen`, mở `HideApp.xcodeproj`.
-2. Trên thanh công cụ, chọn scheme theo tên muốn có: **May tinh, Ghi chu, Thoi tiet, Dong ho, Lich, La ban**.
-3. Cắm iPhone, bấm ▶︎ Run. App được cài đè với tên mới (vd "La bàn"), dữ liệu trong kho còn nguyên. Mở lên là màn hình nguỵ trang và icon tự chuyển theo tên.
+1. Mở Terminal, `cd` vào thư mục project rồi chạy `bash DoiTen.command`.
+2. Gõ số của tên muốn có (1 Máy tính, 2 Ghi chú, 3 Thời tiết, 4 Đồng hồ, 5 Lịch, 6 La bàn). Tệp này tự chạy `xcodegen`, giữ lại Team đã chọn và mở Xcode.
+3. Cắm iPhone, bấm ▶︎ Run. App cài đè với tên và icon mới ở mọi nơi (màn hình chính, Thư viện ứng dụng, Cài đặt), dữ liệu trong kho còn nguyên.
+
+Bấm Run mà chưa chạy `DoiTen.command` thì tên luôn là "Máy tính".
 
 KHÔNG xoá app cũ trước khi cài, vì xoá là mất dữ liệu.
 
@@ -81,8 +83,8 @@ KHÔNG xoá app cũ trước khi cài, vì xoá là mất dữ liệu.
 1. Mua và kích hoạt Apple Developer Program: https://developer.apple.com/programs/ (đợi Apple duyệt, thường 1–2 ngày).
 2. Trong Xcode: Settings → Accounts → đăng nhập Apple ID đó (team sẽ hiện chữ không có "Personal Team").
 3. Cài XcodeGen nếu chưa có: `brew install xcodegen`
-4. Giải nén, `cd` vào thư mục `HideApp-DayDu`, chạy `xcodegen`.
+4. Giải nén, `cd` vào thư mục `HideApp-DayDu`, chạy `bash DoiTen.command` rồi chọn tên app (tệp này tự chạy `xcodegen`).
 5. Mở `HideApp.xcodeproj`. Với **cả 2 target** **Calculator** và **ScheduleMonitor** → Signing & Capabilities → Team: chọn team trả phí. Kiểm tra có **Family Controls** và **App Groups** (`group.com.hoang.calculator.pro`).
 6. Cắm iPhone, bấm ▶︎ Run.
 
-Bản này có bundle ID riêng (`com.hoang.calculator.pro`) nên cài song song được với bản miễn phí. Nếu Xcode báo trùng tên, đổi `com.hoang` thành tên khác ở `project.yml` và `Shared/Shared.swift`, rồi chạy lại `xcodegen`.
+Bản này có bundle ID riêng (`com.hoang.calculator.pro`) nên cài song song được với bản miễn phí. Nếu Xcode báo trùng tên, đổi `com.hoang` thành tên khác ở `project.yml` và `Shared/Shared.swift`, rồi chạy lại `bash DoiTen.command`.

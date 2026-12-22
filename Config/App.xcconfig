@@ -1,0 +1,8 @@
+// Tên và icon gốc của app. Mặc định là Máy tính.
+// Đừng sửa ở đây: chạy "bash DoiTen.command" để chọn, lựa chọn được lưu ở Config/CuaToi.xcconfig.
+APP_DISPLAY_NAME = Máy tính
+APP_ICON_SET = AppIcon
+APP_OTHER_ICONS = AppIcon-Notes AppIcon-Weather AppIcon-Clock AppIcon-Calendar AppIcon-Compass
+
+// Lựa chọn riêng của bạn (nếu có) sẽ ghi đè các dòng trên
+#include? "CuaToi.xcconfig"

@@ -41,7 +41,7 @@ struct DisguiseSection: View {
         if current.name == Disguise.installedName {
             return "Nếu trước đó bạn đã tạo lối tắt mang tên khác, hãy xoá lối tắt đó và kéo icon gốc từ Thư viện ứng dụng ra lại màn hình chính."
         }
-        return "Tên hiện tại là “\(Disguise.installedName)”. iOS chỉ cho app tự đổi icon, không cho tự đổi tên. Có 2 cách để hiện chữ “\(current.name)”: tạo lối tắt theo hướng dẫn ở trên (khoảng 1 phút), hoặc cài lại từ Xcode bằng scheme “\(current.schemeName)” để đổi hẳn tên gốc mà vẫn giữ dữ liệu."
+        return "Tên hiện tại là “\(Disguise.installedName)”. iOS chỉ cho app tự đổi icon, không cho tự đổi tên. Có 2 cách để hiện chữ “\(current.name)”: tạo lối tắt theo hướng dẫn ở trên (khoảng 1 phút), hoặc trên máy Mac chạy DoiTen.command, chọn “\(current.name)” rồi cài đè để đổi hẳn tên gốc mà vẫn giữ dữ liệu."
     }
 
     private func tile(_ d: Disguise) -> some View {
